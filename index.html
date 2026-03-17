@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>חיבור מרחוק — טקסי חיזוק למשפחות אנשי מילואים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-y:auto;-webkit-overflow-scrolling:touch;height:auto;min-height:100%}
+body{
+  font-family:'Noto Sans Hebrew','Heebo',sans-serif;
+  direction:rtl; color:#3D2E1F;
+  overflow-x:hidden; overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  min-height:100%; height:auto;
+  overscroll-behavior-y:contain;
+  background:#FDF8F0;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(140,110,70,0.2);border-radius:4px}
+
+/* ══════════════════════════════════════
+   CSS VARS
+   ══════════════════════════════════════ */
+:root {
+  --sand: #FDF8F0;
+  --warm: #F5EDE0;
+  --gold: #C8975F;
+  --gold-light: #E8D4B0;
+  --terra: #A67B5B;
+  --deep: #5C3D2E;
+  --olive: #7A8B5A;
+  --olive-soft: #B5C49A;
+  --sky: #7BA5C2;
+  --sky-soft: #C1D6E8;
+  --rose: #C28B7A;
+  --rose-soft: #E8C8BC;
+  --plum: #8B7BA5;
+  --plum-soft: #C8BFD8;
+  --ember: #D4915A;
+  --text: #3D2E1F;
+  --text-soft: #7A6B5A;
+  --serif: 'Noto Serif Hebrew', serif;
+  --sans: 'Noto Sans Hebrew', sans-serif;
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════ */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:0.4}50%{opacity:0.8}}
+@keyframes warmPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,151,95,0.25)}50%{box-shadow:0 0 0 16px rgba(200,151,95,0)}}
+@keyframes candleFlicker{0%,100%{transform:scaleY(1) scaleX(1)}25%{transform:scaleY(1.1) scaleX(0.95)}50%{transform:scaleY(0.95) scaleX(1.05)}75%{transform:scaleY(1.05) scaleX(0.97)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+@keyframes stars{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* ══════════════════════════════════════
+   TEXTURES & AMBIENCE
+   ══════════════════════════════════════ */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.warm-glow{
+  position:fixed;top:-200px;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,151,95,0.08) 0%,transparent 70%);
+  pointer-events:none;z-index:0;animation:glow 10s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════
+   APP WRAPPER
+   ══════════════════════════════════════ */
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+
+/* ══════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════ */
+.hero{
+  padding:44px 24px 32px;text-align:center;
+  background:linear-gradient(180deg,rgba(200,151,95,0.08) 0%,transparent 100%);
+  position:relative;
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+}
+.hero-icon{
+  font-size:48px;margin-bottom:12px;display:inline-block;
+  animation:float 5s ease-in-out infinite;
+}
+.hero h1{
+  font-family:var(--serif);font-size:32px;font-weight:700;
+  color:var(--deep);margin-bottom:8px;line-height:1.4;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:var(--text-soft);font-size:15px;font-weight:300;
+  line-height:1.8;max-width:360px;margin:0 auto;
+}
+
+/* ══════════════════════════════════════
+   NAV PILLS
+   ══════════════════════════════════════ */
+.nav{
+  display:flex;gap:8px;padding:6px 16px 20px;
+  justify-content:center;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(180deg,var(--sand) 60%,transparent);
+  padding-top:12px;
+}
+.pill{
+  border-radius:20px;padding:8px 16px;font-size:12px;
+  font-family:var(--sans);cursor:pointer;
+  transition:all 0.25s ease;outline:none;white-space:nowrap;
+  border:1px solid;-webkit-tap-highlight-color:transparent;
+}
+.pill:active{transform:scale(0.95)}
+.pill-share{background:rgba(122,139,90,0.1);border-color:rgba(122,139,90,0.25);color:var(--olive)}
+.pill-fav{background:rgba(200,151,95,0.1);border-color:rgba(200,151,95,0.25);color:var(--gold)}
+.pill-fav.on{background:rgba(200,151,95,0.2);border-color:var(--gold)}
+
+/* ══════════════════════════════════════
+   SECTION TITLES
+   ══════════════════════════════════════ */
+.sec-title{
+  text-align:center;padding:28px 24px 20px;
+  position:relative;
+}
+.sec-title h2{
+  font-family:var(--serif);font-size:22px;font-weight:600;
+  color:var(--deep);margin-bottom:6px;
+}
+.sec-title p{color:var(--text-soft);font-size:13px;line-height:1.6}
+.sec-title .line{
+  width:40px;height:2px;background:var(--gold-light);
+  margin:12px auto 0;border-radius:2px;
+}
+
+/* ══════════════════════════════════════
+   TIME-OF-DAY TABS
+   ══════════════════════════════════════ */
+.time-tabs{
+  display:flex;gap:0;margin:0 24px 20px;
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(200,151,95,0.15);
+  background:rgba(200,151,95,0.04);
+}
+.t-tab{
+  flex:1;padding:12px 8px;text-align:center;
+  font-size:13px;font-family:var(--sans);font-weight:500;
+  cursor:pointer;border:none;background:transparent;
+  color:var(--text-soft);transition:all 0.3s ease;
+  outline:none;-webkit-tap-highlight-color:transparent;
+  position:relative;
+}
+.t-tab .t-icon{font-size:20px;display:block;margin-bottom:4px}
+.t-tab.active{background:var(--gold);color:#fff;font-weight:600}
+.t-tab.active .t-icon{animation:float 3s ease-in-out infinite}
+
+/* ══════════════════════════════════════
+   RITUAL CARDS
+   ══════════════════════════════════════ */
+.rituals{padding:0 16px 12px;max-width:580px;margin:0 auto;width:100%}
+
+.rit-card{
+  background:#fff;border-radius:18px;
+  padding:22px 20px;margin-bottom:14px;
+  border:1px solid rgba(200,151,95,0.1);
+  box-shadow:0 2px 12px rgba(92,61,46,0.04);
+  cursor:pointer;transition:all 0.3s ease;
+  position:relative;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.rit-card:active{transform:scale(0.985)}
+.rit-card.open{
+  border-color:rgba(200,151,95,0.25);
+  box-shadow:0 4px 24px rgba(92,61,46,0.08);
+}
+.rit-card .accent{
+  position:absolute;top:0;right:0;bottom:0;width:4px;
+  opacity:0;transition:opacity 0.3s;border-radius:0 4px 4px 0;
+}
+.rit-card.open .accent{opacity:1}
+
+.rit-top{display:flex;gap:14px;align-items:flex-start}
+.rit-emoji{
+  font-size:32px;flex-shrink:0;
+  width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+}
+.rit-info{flex:1;min-width:0}
+.rit-name{
+  font-family:var(--serif);font-size:17px;font-weight:600;
+  color:var(--deep);margin-bottom:4px;line-height:1.5;
+}
+.rit-sub{font-size:13px;color:var(--text-soft);line-height:1.5}
+.rit-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rit-tag{
+  font-size:10px;padding:3px 9px;border-radius:8px;
+  background:rgba(200,151,95,0.08);color:var(--terra);
+  font-weight:500;
+}
+
+.rit-body{
+  display:none;margin-top:18px;padding-top:18px;
+  border-top:1px solid rgba(200,151,95,0.1);
+  animation:fadeIn 0.35s ease;
+}
+.rit-card.open .rit-body{display:block}
+
+.rit-steps{list-style:none;padding:0}
+.rit-steps li{
+  padding:10px 0 10px 0;
+  font-size:14px;line-height:1.8;color:var(--text);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.rit-steps li:not(:last-child){border-bottom:1px dashed rgba(200,151,95,0.1)}
+.step-num{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+}
+.step-txt{flex:1}
+.step-txt strong{color:var(--deep)}
+
+.rit-quote{
+  margin-top:16px;padding:16px 18px;
+  background:linear-gradient(135deg,rgba(200,151,95,0.06),rgba(200,151,95,0.02));
+  border-radius:12px;border-right:3px solid var(--gold-light);
+  font-family:var(--serif);font-size:15px;
+  color:var(--terra);line-height:1.8;font-style:italic;
+}
+
+.rit-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.rit-actions button{
+  border-radius:10px;padding:8px 16px;font-size:12px;
+  font-family:var(--sans);cursor:pointer;outline:none;
+  transition:all 0.2s;border:1px solid rgba(200,151,95,0.2);
+  background:rgba(200,151,95,0.06);color:var(--terra);
+}
+.rit-actions button:active{transform:scale(0.95)}
+.rit-actions button.saved{background:rgba(200,151,95,0.15);border-color:var(--gold);color:var(--gold)}
+
+/* ══════════════════════════════════════
+   CANDLE SECTION
+   ══════════════════════════════════════ */
+.candle-section{
+  text-align:center;padding:36px 24px;
+  margin:12px 16px 24px;
+  background:linear-gradient(170deg,#2C2218 0%,#1A140E 100%);
+  border-radius:24px;position:relative;overflow:hidden;
+}
+.candle-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,180,60,0.08) 0%,transparent 60%);
+}
+.candle-wrap{position:relative;z-index:1}
+.candle-emoji{
+  font-size:64px;display:inline-block;
+  animation:candleFlicker 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,180,60,0.4));
+}
+.candle-title{
+  font-family:var(--serif);font-size:20px;
+  color:#F5E6C8;margin:16px 0 8px;font-weight:600;
+}
+.candle-desc{
+  color:rgba(245,230,200,0.6);font-size:13px;line-height:1.7;
+  max-width:320px;margin:0 auto 20px;
+}
+.candle-btn{
+  background:linear-gradient(135deg,var(--gold),var(--ember));
+  border:none;border-radius:14px;padding:14px 32px;
+  color:#fff;font-size:15px;font-family:var(--sans);font-weight:600;
+  cursor:pointer;outline:none;transition:all 0.3s;
+  box-shadow:0 4px 20px rgba(200,151,95,0.3);
+}
+.candle-btn:active{transform:scale(0.96)}
+.candle-btn.lit{animation:warmPulse 2s ease-in-out infinite}
+.candle-timer{
+  color:rgba(245,230,200,0.5);font-size:13px;margin-top:14px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ══════════════════════════════════════
+   VIRTUAL HUG
+   ══════════════════════════════════════ */
+.hug-section{
+  text-align:center;padding:32px 24px;
+  margin:0 16px 24px;
+  background:linear-gradient(135deg,rgba(194,139,122,0.08),rgba(139,123,165,0.06));
+  border-radius:20px;border:1px solid rgba(194,139,122,0.12);
+}
+.hug-heart{
+  font-size:56px;display:inline-block;cursor:pointer;
+  transition:transform 0.15s;
+}
+.hug-heart.beating{animation:heartbeat 1.2s ease-in-out 3}
+.hug-title{font-family:var(--serif);font-size:19px;color:var(--deep);margin:14px 0 6px;font-weight:600}
+.hug-desc{color:var(--text-soft);font-size:13px;line-height:1.7;max-width:300px;margin:0 auto 18px}
+.hug-counter{
+  font-size:12px;color:var(--rose);margin-top:12px;
+  font-weight:500;
+}
+
+/* ══════════════════════════════════════
+   STRENGTH SENTENCE
+   ══════════════════════════════════════ */
+.strength{
+  margin:0 16px 24px;padding:24px 22px;
+  background:#fff;border-radius:18px;
+  border:1px solid rgba(200,151,95,0.1);
+  box-shadow:0 2px 12px rgba(92,61,46,0.04);
+  text-align:center;
+}
+.strength-label{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:1px;margin-bottom:10px}
+.strength-text{
+  font-family:var(--serif);font-size:20px;
+  color:var(--deep);line-height:1.8;font-weight:600;
+  min-height:60px;transition:opacity 0.3s;
+}
+.strength-btn{
+  margin-top:14px;background:transparent;border:1px solid rgba(200,151,95,0.2);
+  border-radius:10px;padding:8px 20px;font-size:13px;color:var(--terra);
+  font-family:var(--sans);cursor:pointer;outline:none;
+}
+.strength-btn:active{transform:scale(0.95)}
+
+/* ══════════════════════════════════════
+   OVERLAY
+   ══════════════════════════════════════ */
+.ov{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(30,22,16,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  animation:fadeIn 0.35s ease;padding:24px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.ov.show{display:flex}
+.ov .x{
+  position:fixed;top:18px;left:18px;
+  background:rgba(255,255,255,0.1);border:none;
+  color:#fff;font-size:18px;border-radius:50%;
+  width:44px;height:44px;cursor:pointer;z-index:1001;
+}
+
+/* ══════════════════════════════════════
+   TOAST
+   ══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--gold);color:#fff;padding:12px 24px;border-radius:12px;
+  font-size:14px;z-index:2000;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  font-family:var(--sans);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+.footer{
+  padding:24px 16px 32px;text-align:center;
+  border-top:1px solid rgba(200,151,95,0.1);margin-top:auto;
+}
+.footer p{color:var(--text-soft);font-size:11px;line-height:1.8;opacity:0.6}
+.footer .cr{font-size:10px;margin-top:6px;opacity:0.4;color:var(--terra)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+@media(max-width:400px){
+  .hero h1{font-size:26px}
+  .rit-emoji{width:44px;height:44px;font-size:26px}
+  .rit-name{font-size:15px}
+  .candle-emoji{font-size:52px}
+  .pill{font-size:11px;padding:7px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="warm-glow"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<div class="app">
+
+  <!-- ═══ HERO ═══ -->
+  <header class="hero">
+    <div class="hero-icon">🏠</div>
+    <h1>חיבור <span>מרחוק</span></h1>
+    <p>טקסי חיזוק והתחברות למשפחות אנשי ונשות המילואים — כי הקשר לא נעצר גם כשהמרחק גדל</p>
+  </header>
+
+  <!-- ═══ NAV ═══ -->
+  <div class="nav">
+    <button class="pill pill-share" onclick="shareApp()">📲 שיתוף</button>
+    <button class="pill pill-fav" id="favBtn" onclick="toggleFavView()">💛 טקסים שמורים (<span id="favCnt">0</span>)</button>
+  </div>
+
+  <!-- ═══ DAILY STRENGTH SENTENCE ═══ -->
+  <div class="strength">
+    <div class="strength-label">✨ משפט חיזוק יומי</div>
+    <div class="strength-text" id="strengthTxt"></div>
+    <button class="strength-btn" onclick="newStrength()">משפט חדש ✨</button>
+  </div>
+
+  <!-- ═══ TIME TABS ═══ -->
+  <div class="sec-title">
+    <h2>טקסי חיבור לפי שעות היום</h2>
+    <p>בחרו את הזמן — ומצאו טקס שמחבר</p>
+    <div class="line"></div>
+  </div>
+
+  <div class="time-tabs" id="timeTabs">
+    <button class="t-tab active" data-time="morning" onclick="setTime('morning',this)">
+      <span class="t-icon">🌅</span>בוקר
+    </button>
+    <button class="t-tab" data-time="day" onclick="setTime('day',this)">
+      <span class="t-icon">☀️</span>יום
+    </button>
+    <button class="t-tab" data-time="evening" onclick="setTime('evening',this)">
+      <span class="t-icon">🌙</span>ערב
+    </button>
+    <button class="t-tab" data-time="shabbat" onclick="setTime('shabbat',this)">
+      <span class="t-icon">🕯️</span>שבת/חג
+    </button>
+    <button class="t-tab" data-time="anytime" onclick="setTime('anytime',this)">
+      <span class="t-icon">💫</span>כל עת
+    </button>
+  </div>
+
+  <!-- Rituals -->
+  <div class="rituals" id="ritualsList"></div>
+
+  <!-- ═══ CANDLE ═══ -->
+  <div class="candle-section">
+    <div class="candle-wrap">
+      <div class="candle-emoji" id="candleEmoji">🕯️</div>
+      <div class="candle-title">נר משותף</div>
+      <div class="candle-desc">הדליקו נר יחד — כל אחד מהצד שלו. אותו אור, אותה כוונה, אותו רגע</div>
+      <button class="candle-btn" id="candleBtn" onclick="toggleCandle()">הדלקת הנר 🔥</button>
+      <div class="candle-timer" id="candleTimer"></div>
+    </div>
+  </div>
+
+  <!-- ═══ VIRTUAL HUG ═══ -->
+  <div class="hug-section">
+    <div class="hug-heart" id="hugHeart" onclick="sendHug()">💛</div>
+    <div class="hug-title">חיבוק מרחוק</div>
+    <div class="hug-desc">לחצו על הלב ושלחו חיבוק. גם אם הוא לא מגיע פיזית — הכוונה מגיעה</div>
+    <div class="hug-counter" id="hugCounter"></div>
+  </div>
+
+  <!-- ═══ FAVS SECTION (hidden by default) ═══ -->
+  <div class="sent-section" id="favSection" style="display:none">
+    <div class="sec-title">
+      <h2>💛 הטקסים השמורים שלי</h2>
+      <div class="line"></div>
+    </div>
+    <div class="rituals" id="favList"></div>
+    <div style="text-align:center;padding:0 0 20px">
+      <button class="pill pill-fav" onclick="toggleFavView()" style="font-size:14px;padding:10px 24px">→ חזרה לכל הטקסים</button>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <p>הכלי הזה הוא משאב תומך ואינו מהווה תחליף לטיפול מקצועי<br>במצוקה: ער"ן 1201 | עמותת נט"ל *6838</p>
+    <div class="cr">הקואליציה הישראלית לטראומה (ITC)</div>
+  </footer>
+
+</div>
+
+<div id="pageBottom" style="height:1px"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   RITUALS DATA
+   ═══════════════════════════════════════════════ */
+const RITUALS = [
+  // ── MORNING ──
+  {
+    id:"m1", time:"morning", emoji:"🌅", color:"var(--ember)",
+    bg:"rgba(212,145,90,0.08)",
+    name:"בוקר טוב משותף",
+    sub:"טקס התעוררות פשוט שמחבר לתחילת היום",
+    tags:["2 דקות","כל הגילים","יומי"],
+    steps:[
+      "ברגע שקמתם — שלחו הודעת בוקר טוב קצרה. לא חייבים מילים גדולות",
+      "הוסיפו דבר אחד טוב שאתם מצפים לו היום",
+      "אם יש ילדים — בקשו מהם לצייר שמש קטנה ולצלם",
+      "שמרו על הקביעות — הטקס בונה שגרה של חיבור"
+    ],
+    quote:"\"הבוקר הוא הבטחה שכל יום מתחיל מחדש — גם המרחק\""
+  },
+  {
+    id:"m2", time:"morning", emoji:"🎨", color:"var(--rose)",
+    bg:"rgba(194,139,122,0.08)",
+    name:"ציור הבוקר",
+    sub:"הילדים מציירים משהו — ושולחים לאבא/אמא",
+    tags:["5-10 דקות","ילדים","יצירתי"],
+    steps:[
+      "כל בוקר הילדים מציירים ציור קטן — חלום מהלילה, רגע מאתמול, או מחשבה",
+      "מצלמים ושולחים בהודעה עם משפט קצר: ״ציירתי לך...״",
+      "ההורה במילואים שומר את הציורים ומגיב בהודעה קולית",
+      "כשחוזרים — עושים ״תערוכה״ מכל הציורים"
+    ],
+    quote:"\"כל קו על הנייר הוא חוט שמחבר בינינו\""
+  },
+  {
+    id:"m3", time:"morning", emoji:"🧸", color:"var(--terra)",
+    bg:"rgba(166,123,91,0.08)",
+    name:"חפץ המעבר",
+    sub:"חולצה, בובה או חפץ שמחזיק את הקשר",
+    tags:["רגע אחד","ילדים קטנים","מרגיע"],
+    steps:[
+      "לפני היציאה למילואים — השאירו חולצה שמריחה כמוכם, או בובה משותפת",
+      "כל בוקר הילד/ה אומר/ת ״בוקר טוב״ לחפץ — כאילו מדברים אליכם",
+      "צלמו את הרגע ושתפו — זה בונה שגרה מרגיעה",
+      "ההורה במילואים יכול להחזיק חפץ מקביל (ציור של הילד, מכתב)"
+    ],
+    quote:"\"המרחק הוא פיזי — האהבה נמצאת בכל חפץ שנוגעים בו\""
+  },
+
+  // ── DAY ──
+  {
+    id:"d1", time:"day", emoji:"📸", color:"var(--olive)",
+    bg:"rgba(122,139,90,0.08)",
+    name:"תמונת היום",
+    sub:"שיתוף רגע אחד מהיום — מכל צד",
+    tags:["1 דקה","כל הגילים","יומי"],
+    steps:[
+      "כל אחד מצלם תמונה אחת מהיום — רגע קטן, נוף, אוכל, חיוך",
+      "שולחים אחד לשני בלי הסבר — רק תמונה",
+      "בערב אפשר לשאול: ״ספר/י לי על התמונה שלך״",
+      "עם הזמן נוצר אלבום משותף — סיפור מקביל של שני הצדדים"
+    ],
+    quote:"\"תמונה אחת ביום שומרת על החלון פתוח\""
+  },
+  {
+    id:"d2", time:"day", emoji:"🎵", color:"var(--plum)",
+    bg:"rgba(139,123,165,0.08)",
+    name:"השיר שלנו",
+    sub:"שיר משותף ששומעים באותו זמן",
+    tags:["3 דקות","זוגי","מרגש"],
+    steps:[
+      "בחרו שיר שמשמעותי לשניכם — שיר מהחתונה, מהפלייליסט, או חדש",
+      "קבעו שעה ושמעו אותו באותו רגע — כל אחד מהמקום שלו",
+      "אחרי — שלחו מילה אחת שהשיר גרם לכם להרגיש",
+      "אפשר להחליף שיר כל שבוע ולבנות פלייליסט של ״חיבור מרחוק״"
+    ],
+    quote:"\"מוזיקה לא מכירה מרחק — היא מגיעה ישר ללב\""
+  },
+  {
+    id:"d3", time:"day", emoji:"📝", color:"var(--sky)",
+    bg:"rgba(123,165,194,0.08)",
+    name:"מכתב בקבוק",
+    sub:"כותבים מכתב קטן — לפתוח כשנפגשים",
+    tags:["5 דקות","אישי","כל הגילים"],
+    steps:[
+      "כל יום — כתבו משפט אחד, זיכרון, או דבר שאתם רוצים לספר כשניפגש",
+      "שמרו בפתק, במחברת, או בקובץ בטלפון",
+      "אל תשלחו! זה חלק מהקסם — מחכה למפגש",
+      "כשנפגשים — קוראים אחד לשני את כל מה שנכתב"
+    ],
+    quote:"\"מה שנכתב באהבה — ממתין בסבלנות\""
+  },
+
+  // ── EVENING ──
+  {
+    id:"e1", time:"evening", emoji:"🌙", color:"var(--plum)",
+    bg:"rgba(139,123,165,0.08)",
+    name:"לילה טוב מרחוק",
+    sub:"טקס סיום יום שמחבר לפני השינה",
+    tags:["5 דקות","משפחתי","יומי"],
+    steps:[
+      "קבעו שעה — כולם יודעים שברגע הזה ״נפגשים״",
+      "שיחת וידאו קצרה: כל אחד מספר דבר אחד טוב מהיום",
+      "הילדים מספרים ״סוד של לילה טוב״ — משפט שרק הם ואבא/אמא יודעים",
+      "סיימו במשפט קבוע: ״לילה טוב, אנחנו ביחד גם מרחוק״"
+    ],
+    quote:"\"הלילה הוא הזמן שבו הלב מתכנס — ושם יש מקום לכולם\""
+  },
+  {
+    id:"e2", time:"evening", emoji:"📖", color:"var(--terra)",
+    bg:"rgba(166,123,91,0.08)",
+    name:"סיפור לפני השינה",
+    sub:"ההורה במילואים קורא סיפור בהקלטה או בשיחה",
+    tags:["10 דקות","ילדים","קסום"],
+    steps:[
+      "ההורה במילואים מקליט את עצמו קורא סיפור — ספר אהוב של הילד",
+      "כל ערב הילד/ה שומע/ת הקלטה אחרת לפני השינה",
+      "אפשר גם לקרוא חי בוידאו — עם ההבעות וההמחזות",
+      "טיפ: הקליטו כמה סיפורים מראש, ליום שאין קליטה"
+    ],
+    quote:"\"הקול שלך הוא השמיכה שמחממת מרחוק\""
+  },
+  {
+    id:"e3", time:"evening", emoji:"⭐", color:"var(--sky)",
+    bg:"rgba(123,165,194,0.08)",
+    name:"הכוכב שלנו",
+    sub:"מסתכלים על אותו כוכב — כל אחד מהמקום שלו",
+    tags:["2 דקות","רומנטי","מרגיע"],
+    steps:[
+      "בחרו כוכב או כוכב לכת בולט בשמיים (נוגה למשל — הכי בהיר בערב)",
+      "בשעה קבועה — שניכם יוצאים להסתכל על השמיים",
+      "שלחו הודעה: ״אני רואה אותו. אני חושב/ת עליך״",
+      "הכוכב הופך לסמל — כל פעם שרואים אותו, יודעים שגם הצד השני מסתכל"
+    ],
+    quote:"\"אנחנו תחת אותו שמיים — תמיד\""
+  },
+
+  // ── SHABBAT ──
+  {
+    id:"s1", time:"shabbat", emoji:"🕯️", color:"var(--gold)",
+    bg:"rgba(200,151,95,0.1)",
+    name:"הדלקת נרות משותפת",
+    sub:"רגע של אור ושקט — יחד גם מרחוק",
+    tags:["5 דקות","משפחתי","שבועי"],
+    steps:[
+      "לפני כניסת שבת/חג — התחברו בוידאו",
+      "כל צד מדליק נרות — באותו רגע",
+      "שתקו יחד 30 שניות אחרי ההדלקה — רגע של שקט משותף",
+      "כל אחד אומר ברכה קצרה או משאלה לשבוע הבא"
+    ],
+    quote:"\"אור נר אחד יכול להאיר את כל המרחק ביניהם\""
+  },
+  {
+    id:"s2", time:"shabbat", emoji:"🍽️", color:"var(--olive)",
+    bg:"rgba(122,139,90,0.08)",
+    name:"הכיסא השמור",
+    sub:"שומרים מקום ליד השולחן — כי הוא/היא חלק מהארוחה",
+    tags:["ארוחה","ילדים","סמלי"],
+    steps:[
+      "ערכו את שולחן שבת עם כיסא וצלחת עבור ההורה שבמילואים",
+      "הילדים שמים ציור או מכתב ליד הצלחת",
+      "בתחילת הארוחה — אומרים יחד: ״הכיסא שומר מקום, ואנחנו שומרים באהבה״",
+      "מצלמים את השולחן ושולחים — ההורה רואה שהוא/היא נוכח/ת גם שם"
+    ],
+    quote:"\"מקום ליד השולחן אומר: אתה חלק מאיתנו, תמיד\""
+  },
+  {
+    id:"s3", time:"shabbat", emoji:"🤲", color:"var(--rose)",
+    bg:"rgba(194,139,122,0.08)",
+    name:"ברכת שבת למשפחה",
+    sub:"ברכה מיוחדת שכל אחד מברך את השני",
+    tags:["3 דקות","משפחתי","מרגש"],
+    steps:[
+      "בוידאו או בהודעה קולית — כל בן משפחה מברך את ההורה במילואים",
+      "הברכה יכולה להיות: ״אני מברך/ת אותך ש...״ ואז משהו אישי",
+      "ההורה מברך בחזרה כל ילד/ה בנפרד — עם שם ודבר ספציפי",
+      "שמרו הקלטות — הן הופכות לאוצר"
+    ],
+    quote:"\"ברכה היא חיבוק שנאמר במילים\""
+  },
+
+  // ── ANYTIME ──
+  {
+    id:"a1", time:"anytime", emoji:"🗺️", color:"var(--olive)",
+    bg:"rgba(122,139,90,0.08)",
+    name:"ציר הזמן המשפחתי",
+    sub:"לוח גדול בבית שסופר את הימים — ומציין אירועים",
+    tags:["פעם אחת","ילדים","ויזואלי"],
+    steps:[
+      "תלו נייר גדול או לוח — כל יום מסמנים X או מדבקה",
+      "מסמנים אירועים מיוחדים: יומולדת, מבחן, הופעה, סופ״ש",
+      "ההורה מקבל תמונה של הלוח כל כמה ימים — רואה את ״מפת הזמן״",
+      "כשחוזרים — עוברים יחד על הלוח ו״ממלאים את הפערים״"
+    ],
+    quote:"\"כל יום שעובר הוא יום שקרוב יותר לחיבוק הבא\""
+  },
+  {
+    id:"a2", time:"anytime", emoji:"💌", color:"var(--rose)",
+    bg:"rgba(194,139,122,0.08)",
+    name:"צנצנת האהבה",
+    sub:"פתקים קטנים שמחכים — כל יום פתק אחד",
+    tags:["הכנה מראש","ילדים","הפתעה"],
+    steps:[
+      "לפני היציאה — כתבו 20-30 פתקים קטנים: מילים טובות, בדיחות, זיכרונות, ציורים",
+      "שימו בצנצנת זכוכית או קופסה יפה",
+      "כל יום הילד/ה שולף/ת פתק אחד — הפתעה יומית מאבא/אמא",
+      "אפשר גם לעשות את זה הפוך: הילדים מכינים צנצנת להורה"
+    ],
+    quote:"\"כל פתק הוא נשיקה שנכתבה מראש\""
+  },
+  {
+    id:"a3", time:"anytime", emoji:"🎮", color:"var(--sky)",
+    bg:"rgba(123,165,194,0.08)",
+    name:"משחק מרחוק",
+    sub:"משחק משותף שאפשר לשחק גם ללא אינטרנט רציף",
+    tags:["10 דקות","כיף","כל הגילים"],
+    steps:[
+      "בחרו משחק שעובד בתורות: שש-בש בתמונות, איקס-עיגול בהודעות, חידות",
+      "כל צד שולח את המהלך שלו כשיש לו רגע — לא חייבים בו-זמנית",
+      "אפשר גם: ״20 שאלות״ — כל אחד שואל שאלה ביום",
+      "המשחק יוצר שגרה של חיבור קליל וכיפי"
+    ],
+    quote:"\"צחוק הוא הגשר הקצר ביותר בין שני לבבות\""
+  },
+  {
+    id:"a4", time:"anytime", emoji:"📦", color:"var(--ember)",
+    bg:"rgba(212,145,90,0.08)",
+    name:"חבילה מהבית",
+    sub:"חבילה פיזית עם דברים קטנים שמחברים",
+    tags:["מיוחד","כל הגילים","מוחשי"],
+    steps:[
+      "הכינו חבילה קטנה: ציור של הילדים, חטיף אהוב, מכתב, תמונה מודפסת",
+      "הילדים בוחרים מה ״לשלוח לאבא/אמא״ — הפעולה עצמה מחברת",
+      "אפשר להוסיף ריח — בושם/בושם על מטפחת, עוגיה שנאפתה",
+      "ההורה שולח חזרה: פתק, אבן מעניינת, משהו מהשטח"
+    ],
+    quote:"\"חבילה קטנה נושאת בתוכה בית שלם\""
+  },
+  {
+    id:"a5", time:"anytime", emoji:"🫂", color:"var(--plum)",
+    bg:"rgba(139,123,165,0.08)",
+    name:"דקת שקט משותפת",
+    sub:"רגע אחד של שקט — לנשום יחד מרחוק",
+    tags:["1 דקה","מבוגרים","מרגיע"],
+    steps:[
+      "התחברו בטלפון — בלי וידאו, רק קול",
+      "סגרו עיניים ונשמו יחד — 4 שניות שאיפה, 6 שניות נשיפה",
+      "דקה אחת של שקט. לא צריך לדבר — רק להיות יחד",
+      "אחרי — אמרו מילה אחת שמתארת איך הרגשתם. זהו, מספיק"
+    ],
+    quote:"\"לפעמים שתיקה משותפת אומרת יותר מאלף מילים\""
+  }
+];
+
+const STRENGTHS = [
+  "המשפחה שלנו חזקה — גם כשהיא מפוזרת, היא מחוברת",
+  "כל יום שעובר מקרב אותנו למפגש הבא",
+  "האהבה שלנו לא יודעת מרחק",
+  "אנחנו צוות — וצוות לא נשבר ממרחק",
+  "הילדים שלנו לומדים מאיתנו מה זה חוסן",
+  "אנחנו שומרים אחד על השני — כל אחד מהצד שלו",
+  "הרגעים הקטנים שנשתף היום יהפכו לזיכרונות גדולים",
+  "יש בנו כוח שאנחנו לפעמים שוכחים — היום נזכיר",
+  "הקשר שלנו גדול מכל מרחק פיזי",
+  "אנחנו עושים דברים קשים — ועושים אותם יחד",
+  "כל חיבוק וירטואלי הוא חיבוק אמיתי",
+  "השגרה שנבנה היום היא העוגן שלנו",
+  "גם מרחוק — אנחנו הבית של אחד השני",
+  "כשזה קשה, מספיק לנשום ולהיזכר: אנחנו לא לבד",
+  "האור בסוף תמיד מגיע — ועד אז, אנחנו מאירים אחד לשני"
+];
+
+/* ═══════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════ */
+let currentTime = "morning";
+let favs = new Set();
+let showingFavs = false;
+let hugCount = 0;
+let candleLit = false;
+let candleStart = 0;
+let candleInterval = null;
+
+/* ═══════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════ */
+(function init(){
+  try{
+    const s=localStorage.getItem("rit_fav"); if(s) favs=new Set(JSON.parse(s));
+    hugCount = parseInt(localStorage.getItem("hug_cnt")||"0");
+  }catch(e){}
+  updFavCnt();
+  updHugCounter();
+  newStrength();
+  renderRituals();
+  // Auto-detect time
+  const h=new Date().getHours();
+  if(h>=5&&h<11) setTime("morning",document.querySelector('[data-time="morning"]'));
+  else if(h>=11&&h<17) setTime("day",document.querySelector('[data-time="day"]'));
+  else if(h>=17||h<5) setTime("evening",document.querySelector('[data-time="evening"]'));
+})();
+
+function saveFavs(){try{localStorage.setItem("rit_fav",JSON.stringify([...favs]))}catch(e){}}
+function updFavCnt(){document.getElementById("favCnt").textContent=favs.size}
+function updHugCounter(){
+  document.getElementById("hugCounter").textContent=hugCount>0?`💛 נשלחו ${hugCount} חיבוקים`:"";
+}
+
+/* ═══════════════════════════════════════════════
+   STRENGTH SENTENCES
+   ═══════════════════════════════════════════════ */
+function newStrength(){
+  const el=document.getElementById("strengthTxt");
+  el.style.opacity=0;
+  setTimeout(()=>{
+    el.textContent=STRENGTHS[Math.floor(Math.random()*STRENGTHS.length)];
+    el.style.opacity=1;
+  },300);
+}
+
+/* ═══════════════════════════════════════════════
+   TIME TABS
+   ═══════════════════════════════════════════════ */
+function setTime(t,btn){
+  currentTime=t;
+  showingFavs=false;
+  document.getElementById("favBtn").classList.remove("on");
+  document.getElementById("favSection").style.display="none";
+  document.querySelectorAll(".t-tab").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  renderRituals();
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER RITUALS
+   ═══════════════════════════════════════════════ */
+function renderRituals(){
+  const list=document.getElementById("ritualsList");
+  list.innerHTML="";
+  const items=RITUALS.filter(r=>r.time===currentTime);
+  if(!items.length){list.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-soft);font-size:14px">אין טקסים בקטגוריה זו</div>';return}
+
+  items.forEach((r,i)=>{
+    const card=document.createElement("div");
+    card.className="rit-card";
+    card.style.animation=`slideUp 0.4s ease ${i*0.07}s both`;
+    card.innerHTML=buildCardHTML(r);
+    card.querySelector(".rit-top").onclick=()=>toggleRitCard(card);
+    list.appendChild(card);
+  });
+}
+
+function renderFavRituals(){
+  const list=document.getElementById("favList");
+  list.innerHTML="";
+  const items=RITUALS.filter(r=>favs.has(r.id));
+  if(!items.length){list.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-soft);font-size:14px">עדיין לא שמרתם טקסים. לחצו על טקס ובחרו ״שמור לי״ 💛</div>';return}
+
+  items.forEach((r,i)=>{
+    const card=document.createElement("div");
+    card.className="rit-card";
+    card.style.animation=`slideUp 0.4s ease ${i*0.07}s both`;
+    card.innerHTML=buildCardHTML(r);
+    card.querySelector(".rit-top").onclick=()=>toggleRitCard(card);
+    list.appendChild(card);
+  });
+}
+
+function buildCardHTML(r){
+  const isFav=favs.has(r.id);
+  return `
+    <div class="accent" style="background:${r.color}"></div>
+    <div class="rit-top">
+      <div class="rit-emoji" style="background:${r.bg}">${r.emoji}</div>
+      <div class="rit-info">
+        <div class="rit-name">${r.name}</div>
+        <div class="rit-sub">${r.sub}</div>
+        <div class="rit-tags">${r.tags.map(t=>`<span class="rit-tag">${t}</span>`).join("")}</div>
+      </div>
+    </div>
+    <div class="rit-body">
+      <ol class="rit-steps">
+        ${r.steps.map((s,j)=>`<li><span class="step-num">${j+1}</span><span class="step-txt">${s}</span></li>`).join("")}
+      </ol>
+      <div class="rit-quote">${r.quote}</div>
+      <div class="rit-actions">
+        <button class="${isFav?'saved':''}" onclick="event.stopPropagation();toggleFavRit(this,'${r.id}')">${isFav?'💛 שמור':'🤍 שמור לי'}</button>
+        <button onclick="event.stopPropagation();shareRitual('${r.id}')">📤 שיתוף</button>
+        <button onclick="event.stopPropagation();copyRitual('${r.id}',this)">📋 העתק</button>
+      </div>
+    </div>`;
+}
+
+function toggleRitCard(card){
+  const was=card.classList.contains("open");
+  document.querySelectorAll(".rit-card.open").forEach(c=>c.classList.remove("open"));
+  if(!was){
+    card.classList.add("open");
+    setTimeout(()=>card.scrollIntoView({behavior:"smooth",block:"nearest"}),120);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   FAVOURITES
+   ═══════════════════════════════════════════════ */
+function toggleFavView(){
+  showingFavs=!showingFavs;
+  document.getElementById("favBtn").classList.toggle("on",showingFavs);
+  document.getElementById("favSection").style.display=showingFavs?"block":"none";
+  if(showingFavs){
+    renderFavRituals();
+    document.getElementById("favSection").scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function toggleFavRit(btn,id){
+  if(favs.has(id)){
+    favs.delete(id); btn.className=""; btn.textContent="🤍 שמור לי";
+  } else {
+    favs.add(id); btn.className="saved"; btn.textContent="💛 שמור";
+    toast("💛 הטקס נשמר!");
+  }
+  updFavCnt(); saveFavs();
+}
+
+/* ═══════════════════════════════════════════════
+   SHARE & COPY
+   ═══════════════════════════════════════════════ */
+function shareApp(){
+  let text="🏠 חיבור מרחוק — טקסי חיזוק למשפחות אנשי מילואים\n\n";
+  text+="טקסים יומיים פשוטים שעוזרים לשמור על הקשר המשפחתי גם מרחוק.\n\n";
+  text+="https://rnd-itc.github.io/phrases/";
+  if(navigator.share){
+    navigator.share({title:"חיבור מרחוק — ITC",text,url:"https://rnd-itc.github.io/phrases/"}).catch(()=>{});
+  } else {
+    copyText(text); toast("📋 הקישור הועתק!");
+  }
+}
+
+function shareRitual(id){
+  const r=RITUALS.find(x=>x.id===id); if(!r) return;
+  let text=`${r.emoji} ${r.name}\n${r.sub}\n\n`;
+  r.steps.forEach((s,i)=>text+=`${i+1}. ${s}\n`);
+  text+=`\n${r.quote}\n\n🏠 מתוך: חיבור מרחוק — ITC`;
+  if(navigator.share){
+    navigator.share({title:r.name,text}).catch(()=>{});
+  } else {
+    copyText(text); toast("📋 הטקס הועתק לשיתוף!");
+  }
+}
+
+function copyRitual(id,btn){
+  const r=RITUALS.find(x=>x.id===id); if(!r) return;
+  let text=`${r.emoji} ${r.name}\n${r.sub}\n\n`;
+  r.steps.forEach((s,i)=>text+=`${i+1}. ${s}\n`);
+  text+=`\n${r.quote}`;
+  copyText(text);
+  btn.textContent="✓ הועתק";
+  setTimeout(()=>{btn.textContent="📋 העתק"},1200);
+}
+
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text);
+  } else {
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.style.cssText="position:fixed;opacity:0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CANDLE
+   ═══════════════════════════════════════════════ */
+function toggleCandle(){
+  const btn=document.getElementById("candleBtn");
+  const emoji=document.getElementById("candleEmoji");
+  const timer=document.getElementById("candleTimer");
+
+  if(candleLit){
+    candleLit=false;
+    clearInterval(candleInterval);
+    btn.textContent="הדלקת הנר 🔥";
+    btn.classList.remove("lit");
+    emoji.style.filter="drop-shadow(0 0 20px rgba(255,180,60,0.4))";
+    timer.textContent="";
+  } else {
+    candleLit=true;
+    candleStart=Date.now();
+    btn.textContent="כיבוי הנר 🕯️";
+    btn.classList.add("lit");
+    emoji.style.filter="drop-shadow(0 0 40px rgba(255,180,60,0.7))";
+    toast("🕯️ הנר דלוק — קחו רגע של שקט");
+    candleInterval=setInterval(()=>{
+      const s=Math.floor((Date.now()-candleStart)/1000);
+      const m=Math.floor(s/60);
+      const sec=s%60;
+      timer.textContent=`⏱ ${m}:${sec.toString().padStart(2,"0")} דקות של אור`;
+    },1000);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   VIRTUAL HUG
+   ═══════════════════════════════════════════════ */
+function sendHug(){
+  const h=document.getElementById("hugHeart");
+  h.classList.remove("beating");
+  void h.offsetWidth;
+  h.classList.add("beating");
+  hugCount++;
+  try{localStorage.setItem("hug_cnt",hugCount)}catch(e){}
+  updHugCounter();
+  toast("💛 חיבוק נשלח!");
+}
+
+/* ═══════════════════════════════════════════════
+   UTILS
+   ═══════════════════════════════════════════════ */
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2400);
+}
+</script>
+</body>
+</html>
